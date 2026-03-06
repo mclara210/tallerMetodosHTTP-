@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+
+    <title>Admin - Listado de Pedidos</title>
+
+    <!-- Custom fonts for this template-->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+      rel="stylesheet"
+    />
+
+    <!-- Custom styles for this template-->
+    <link href="css/sb-admin-2.min.css" rel="stylesheet" />
+  </head>
+
+  <body id="page-top">
+    <div id="wrapper">
+      <!-- Sidebar -->
+      <ul
+        class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion"
+        id="accordionSidebar"
+      >
+        <a
+          class="sidebar-brand d-flex align-items-center justify-content-center"
+          href="index.html"
+        >
+          <div class="sidebar-brand-icon rotate-n-15">
+            <i class="fas fa-laugh-wink"></i>
+          </div>
+          <div class="sidebar-brand-text mx-3">Tienda</div>
+        </a>
+        <hr class="sidebar-divider my-0" />
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">
+            <i class="fas fa-fw fa-tachometer-alt"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <hr class="sidebar-divider" />
+        <div class="sidebar-heading">Módulos</div>
+
+        <li class="nav-item">
+          <a
+            class="nav-link collapsed"
+            href="#"
+            data-toggle="collapse"
+            data-target="#collapseProductos"
+          >
+            <i class="fas fa-fw fa-box"></i> <span>Productos</span>
+          </a>
+          <div
+            id="collapseProductos"
+            class="collapse"
+            data-parent="#accordionSidebar"
+          >
+            <div class="bg-white py-2 collapse-inner rounded">
+              <a class="collapse-item" href="listado-pro.html">Ver Productos</a>
+              <a class="collapse-item" href="crear-pro.html">Crear Productos</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link collapsed"
+            href="#"
+            data-toggle="collapse"
+            data-target="#collapseClientes"
+          >
+            <i class="fas fa-fw fa-users"></i> <span>Clientes</span>
+          </a>
+          <div
+            id="collapseClientes"
+            class="collapse"
+            data-parent="#accordionSidebar"
+          >
+            <div class="bg-white py-2 collapse-inner rounded">
+              <a class="collapse-item" href="listado-clientes.html"
+                >Ver Clientes</a
+              >
+              <a class="collapse-item" href="crear-cliente.html"
+                >Crear Clientes</a
+              >
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item active">
+          <a
+            class="nav-link collapsed"
+            href="#"
+            data-toggle="collapse"
+            data-target="#collapsePedidos"
+            aria-expanded="true"
+          >
+            <i class="fas fa-fw fa-shopping-cart"></i> <span>Pedidos</span>
+          </a>
+          <div
+            id="collapsePedidos"
+            class="collapse show"
+            data-parent="#accordionSidebar"
+          >
+            <div class="bg-white py-2 collapse-inner rounded">
+              <a class="collapse-item active" href="listado-pedidos.html"
+                >Ver Pedidos</a
+              >
+              <a class="collapse-item" href="crear-pedido.html"
+                >Crear Pedidos</a
+              >
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link collapsed"
+            href="#"
+            data-toggle="collapse"
+            data-target="#collapseUsuarios"
+          >
+            <i class="fas fa-fw fa-user-tie"></i> <span>Usuarios</span>
+          </a>
+          <div
+            id="collapseUsuarios"
+            class="collapse"
+            data-parent="#accordionSidebar"
+          >
+            <div class="bg-white py-2 collapse-inner rounded">
+              <a class="collapse-item" href="listado-usuarios.html"
+                >Ver Usuarios</a
+              >
+              <a class="collapse-item" href="crear-usuario.html"
+                >Crear Usuarios</a
+              >
+            </div>
+          </div>
+        </li>
+      </ul>
+
+      <div id="content-wrapper" class="d-flex flex-column">
+        <div id="content">
+          <nav
+            class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow"
+          >
+            <button
+              id="sidebarToggleTop"
+              class="btn btn-link d-md-none rounded-circle mr-3"
+            >
+              <i class="fa fa-bars"></i>
+            </button>
+            <ul class="navbar-nav ml-auto">
+              <li class="nav-item dropdown no-arrow">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  id="userDropdown"
+                  role="button"
+                  data-toggle="dropdown"
+                >
+                  <span
+                    class="mr-2 d-none d-lg-inline text-gray-600 small"
+                    id="usuarioNombre"
+                    >Usuario</span
+                  >
+                  <img
+                    class="img-profile rounded-circle"
+                    src="img/undraw_profile.svg"
+                  />
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          <div class="container-fluid">
+            <div
+              class="d-sm-flex align-items-center justify-content-between mb-4"
+            >
+              <h1 class="h3 mb-0 text-gray-800">Listado de Pedidos</h1>
+              <a
+                href="crear-pedido.html"
+                class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm"
+              >
+                <i class="fas fa-plus fa-sm text-white-50"></i> Nuevo Pedido
+              </a>
+            </div>
+
+            <div class="input-group mb-3 w-50">
+              <span class="input-group-text bg-white">
+                <i class="fas fa-search"></i>
+              </span>
+              <input
+                type="search"
+                id="buscador"
+                class="form-control"
+                placeholder="Buscar por cliente..."
+              />
+            </div>
+
+            <div class="table-responsive">
+              <table
+                class="table table-bordered"
+                id="tablaPedidos"
+                width="100%"
+                cellspacing="0"
+              >
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Cliente</th>
+                    <th>Fecha</th>
+                    <th>Productos</th>
+                    <th>Subtotal</th>
+                    <th>Descuento</th>
+                    <th>Total</th>
+                    <th>Método Pago</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="pedidosBody">
+                  <tr>
+                    <td colspan="9" class="text-center">Cargando pedidos...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <footer class="sticky-footer bg-white">
+          <div class="container my-auto">
+            <div class="copyright text-center my-auto">
+              <span>Copyright &copy; Tienda de Comidas 2026</span>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Modal para ver detalles -->
+    <div class="modal fade" id="detalleModal" tabindex="-1" role="dialog">
+      <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              Detalle del Pedido #<span id="detallePedidoId"></span>
+            </h5>
+            <button type="button" class="close" data-dismiss="modal">
+              <span>&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <strong>Cliente:</strong> <span id="detalleCliente"></span>
+              </div>
+              <div class="col-md-6">
+                <strong>Fecha:</strong> <span id="detalleFecha"></span>
+              </div>
+            </div>
+            <table class="table table-sm">
+              <thead>
+                <tr>
+                  <th>Producto</th>
+                  <th>Precio</th>
+                  <th>Cantidad</th>
+                  <th>Subtotal</th>
+                </tr>
+              </thead>
+              <tbody id="detalleProductos"></tbody>
+              <tfoot>
+                <tr>
+                  <th colspan="3" class="text-right">Subtotal:</th>
+                  <th id="detalleSubtotal"></th>
+                </tr>
+                <tr>
+                  <th colspan="3" class="text-right">Descuento:</th>
+                  <th id="detalleDescuento"></th>
+                </tr>
+                <tr class="table-primary">
+                  <th colspan="3" class="text-right">Total:</th>
+                  <th id="detalleTotal"></th>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-dismiss="modal"
+            >
+              Cerrar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.6.2/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+    <script src="js/sb-admin-2.min.js"></script>
+
+    <script>
+      const token = localStorage.getItem("token");
+      if (!token) {
+        window.location.href = "login.html";
+      }
+
+      // Obtener usuario de forma segura
+      let user = { usuario: "Usuario" };
+      try {
+        const userData = localStorage.getItem("user");
+        if (userData) {
+          user = JSON.parse(userData);
+        }
+      } catch (e) {
+        console.warn("Error al parsear usuario:", e);
+      }
+      document.getElementById("usuarioNombre").textContent =
+        user.usuario || "Usuario";
+
+      // Mostrar mensaje si venimos de crear pedido
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get("created")) {
+        alert("✅ Pedido creado con éxito");
+      }
+
+      async function cargarPedidos() {
+    try {
+        console.log("📥 Cargando pedidos...");
+        const response = await fetch('http://localhost:3000/api/pedidos', {
+            headers: { 'Authorization': 'Bearer ' + token }
+        });
+
+        if (!response.ok) throw new Error('Error al cargar pedidos');
+
+        const pedidos = await response.json();
+        console.log("📋 Pedidos recibidos:", pedidos);
+
+        const tbody = document.getElementById('pedidosBody');
+        
+        if (!pedidos || pedidos.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="9" class="text-center">No hay pedidos registrados</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = '';
+        
+        // Primero cargamos clientes y productos para poder mostrar los nombres
+        const [clientesRes, productosRes] = await Promise.all([
+            fetch('http://localhost:3000/api/clientes', { headers: { 'Authorization': 'Bearer ' + token } }),
+            fetch('http://localhost:3000/api/productos', { headers: { 'Authorization': 'Bearer ' + token } })
+        ]);
+        
+        const clientes = await clientesRes.json();
+        const productos = await productosRes.json();
+        
+        // Crear mapas para búsqueda rápida
+        const mapaClientes = {};
+        clientes.forEach(c => mapaClientes[c.id_cliente] = c);
+        
+        const mapaProductos = {};
+        productos.forEach(p => mapaProductos[p.id] = p);
+
+        // Procesar cada pedido
+        for (const pedido of pedidos) {
+            // Obtener detalles completos del pedido
+            const detalleRes = await fetch(`http://localhost:3000/api/pedidos/${pedido.id}`, {
+                headers: { 'Authorization': 'Bearer ' + token }
+            });
+            const pedidoCompleto = await detalleRes.json();
+            
+            // Obtener nombre del cliente
+            const cliente = mapaClientes[pedido.id_cliente] || {};
+            const nombreCliente = cliente.nombre ? `${cliente.nombre} ${cliente.apellido || ''}` : `Cliente #${pedido.id_cliente}`;
+            
+            // Calcular subtotal y obtener nombres de productos
+            let subtotal = 0;
+            let nombresProductos = [];
+            
+            if (pedidoCompleto.detalles && pedidoCompleto.detalles.length > 0) {
+                pedidoCompleto.detalles.forEach(det => {
+                    const producto = mapaProductos[det.id_producto] || {};
+                    subtotal += det.precio * det.cantidad;
+                    nombresProductos.push(`${producto.nombre || 'Producto'} (${det.cantidad})`);
+                });
+            }
+            
+            const descuento = parseFloat(pedido.descuento) || 0;
+            const total = subtotal - descuento;
+            
+            // Crear fila
+            const fila = document.createElement('tr');
+            fila.innerHTML = `
+                <td>${pedido.id}</td>
+                <td>${nombreCliente}</td>
+                <td>${pedido.fecha ? new Date(pedido.fecha).toLocaleDateString() : 'N/A'}</td>
+                <td>${nombresProductos.join(', ') || 'Sin productos'}</td>
+                <td>$${subtotal.toLocaleString()}</td>
+                <td>$${(pedido.descuento || 0).toLocaleString()}</td>
+                <td>$${total.toLocaleString()}</td>
+                <td>${pedido.metodo_pago || 'Efectivo'}</td>
+                <td>
+                    <button class="btn btn-sm btn-info" onclick="verDetalle(${pedido.id})">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="btn btn-sm btn-danger" onclick="eliminarPedido(${pedido.id})">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </td>
+            `;
+            tbody.appendChild(fila);
+        }
+    } catch (error) {
+        console.error('❌ Error:', error);
+        document.getElementById('pedidosBody').innerHTML = 
+            '<tr><td colspan="9" class="text-center text-danger">Error al cargar pedidos</td></tr>';
+    }
+}
+
+      async function verDetalle(id) {
+        try {
+          const response = await fetch(
+            `http://localhost:3000/api/pedidos/${id}`,
+            {
+              headers: { Authorization: "Bearer " + token },
+            },
+          );
+
+          if (!response.ok) throw new Error("Error al cargar detalle");
+
+          const pedido = await response.json();
+
+          document.getElementById("detallePedidoId").textContent = pedido.id;
+
+          let nombreCliente = `Cliente #${pedido.id_cliente}`;
+          if (pedido.cliente_nombre) {
+            nombreCliente = pedido.cliente_nombre;
+          } else if (pedido.Cliente) {
+            nombreCliente = `${pedido.Cliente.nombre || ""} ${pedido.Cliente.apellido || ""}`;
+          }
+          document.getElementById("detalleCliente").textContent = nombreCliente;
+          document.getElementById("detalleFecha").textContent = pedido.fecha
+            ? new Date(pedido.fecha).toLocaleString()
+            : "N/A";
+
+          const tbody = document.getElementById("detalleProductos");
+          tbody.innerHTML = "";
+
+          let subtotal = 0;
+          const detalles = pedido.detalles || [];
+
+          detalles.forEach((detalle) => {
+            const subtotalItem = detalle.precio * detalle.cantidad;
+            subtotal += subtotalItem;
+            const fila = document.createElement("tr");
+            fila.innerHTML = `
+                        <td>${detalle.producto_nombre || "Producto #" + detalle.id_producto}</td>
+                        <td>$${detalle.precio.toLocaleString()}</td>
+                        <td>${detalle.cantidad}</td>
+                        <td>$${subtotalItem.toLocaleString()}</td>
+                    `;
+            tbody.appendChild(fila);
+          });
+
+          const descuento = parseFloat(pedido.descuento) || 0;
+          const total = subtotal - descuento;
+          
+          document.getElementById("detalleSubtotal").textContent =
+            "$" + subtotal.toLocaleString();
+          document.getElementById("detalleDescuento").textContent =
+            "-$" + descuento.toLocaleString();
+          document.getElementById("detalleTotal").textContent =
+            "$" + total.toLocaleString();
+
+          $("#detalleModal").modal("show");
+        } catch (error) {
+          console.error("❌ Error:", error);
+          alert("Error al cargar el detalle del pedido");
+        }
+      }
+
+      async function eliminarPedido(id) {
+        if (!confirm("¿Estás seguro de eliminar este pedido?")) return;
+
+        try {
+          const response = await fetch(
+            `http://localhost:3000/api/pedidos/${id}`,
+            {
+              method: "DELETE",
+              headers: { Authorization: "Bearer " + token },
+            },
+          );
+
+          if (response.ok) {
+            alert("✅ Pedido eliminado");
+            cargarPedidos();
+          } else {
+            alert("❌ Error al eliminar pedido");
+          }
+        } catch (error) {
+          console.error("❌ Error:", error);
+          alert("Error de conexión");
+        }
+      }
+
+      document.getElementById("buscador").addEventListener("input", (e) => {
+        const busqueda = e.target.value.toLowerCase();
+        document.querySelectorAll("#pedidosBody tr").forEach((fila) => {
+          if (fila.cells.length > 1) {
+            const cliente = fila.cells[1].textContent.toLowerCase();
+            fila.style.display = cliente.includes(busqueda) ? "" : "none";
+          }
+        });
+      });
+
+      document.addEventListener("DOMContentLoaded", cargarPedidos);
+    </script>
+  </body>
+</html>
